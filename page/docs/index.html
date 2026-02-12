@@ -1,0 +1,198 @@
+ <!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Main</title>
+   <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+
+<body class="bg-gray-800 h-screen w-screen flex">
+   <aside class="w-64 bg-white shadow-md flex flex-col p-4">
+       <h1 class="text-xl font-bold text-indigo-500 mb-6">Storage</h1>
+    
+       <div class="flex-1 flex flex-col justify-center">
+         <ul class="space-y-3">
+
+           <li>
+             <a href="#" class="flex items-center space-x-3 px-4 py-2 rounded-full transition-all bg-indigo-500 shadow-md" id="asideDashboard">
+               <span class="w-4 h-4 bg-white rounded-full"></span>
+               <span class="text-white">Dashboard</span>
+             </a>
+           </li>
+
+           <li>
+             <a href="#" class="flex items-center space-x-3 px-4 py-2 rounded-full hover:bg-gray-200 transition-all" id="asideVendas">
+               <span class="w-4 h-4 bg-gray-300 rounded-full"></span>
+               <span class="text-gray-700">Vendas</span>
+             </a>
+           </li>
+          
+         </ul>
+       </div>
+     </aside>
+
+   <div class="bg-white w-screen h-screen flex">    
+      
+     <main class="flex-1 m-4 p-6 bg-gray-200 rounded-2xl shadow-md overflow-auto">
+          
+           <section id="contentDashboard" class="transition-opacity duration-300 opacity-100">
+               <div class="mb-6">
+                   <h2 class="text-3xl font-bold text-gray-800 mb-2">Dashboard</h2>
+               </div>
+
+               <div class="mb-8">
+                   <div class="bg-white rounded-lg shadow-md p-6 border-l-4 border-blue-500">
+                       <div class="flex items-center justify-between">
+                           <div>
+                               <p class="text-sm font-medium text-gray-600">Total de Vendas</p>
+                               <p class="text-3xl font-bold text-gray-900" id="totalVendas">R$ 0,00</p>
+                               <p class="text-sm text-green-600 mt-1">
+                           </div>
+                           <div class="bg-blue-100 p-3 rounded-full">
+                               <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                               </svg>
+                           </div>
+                       </div>
+                   </div>
+
+               </div>
+
+              
+
+              
+               <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                   <div class="bg-white rounded-lg shadow-md p-6">
+                       <h3 class="text-lg font-semibold text-gray-800 mb-4">Últimas Vendas</h3>
+                       <div class="overflow-x-auto">
+                           <table class="min-w-full" id="ultimasVendas">
+                               <thead class="bg-gray-50">
+                                   <tr>
+                                     <th class="px-6 py-3 text-left">Data Venda</th>
+                                     <th class="px-6 py-3 text-left">Modelo</th>
+                                     <th class="px-6 py-3 text-left">Valor</th>
+                                     <th class="px-6 py-3 text-left">Cliente</th>
+                                     <th class="px-6 py-3 text-left">Vendedor</th>
+                                   </tr>
+                               </thead>
+                               <tbody class="divide-y divide-gray-200">
+                               </tbody>
+                           </table>
+                       </div>
+                   </div>
+                   <div class="bg-white rounded-lg shadow-md p-6 flex flex-col">
+                     <h3 class="text-lg font-semibold text-gray-800 mb-4">Top Vendedores</h3>
+                     <div class="overflow-x-auto flex-1 overflow-y-auto">
+                       <table class="min-w-full" id="top_vendor">
+                         <thead class="bg-gray-50">
+                           <tr>
+                             <th class="px-6 py-3 text-left">Vendedor</th>
+                             <th class="px-6 py-3 text-left">Vendas</th>
+                           </tr>
+                         </thead>
+                         <tbody class="divide-y divide-gray-200">
+                         </tbody>
+                       </table>
+                     </div>
+                   </div>
+           </section>
+
+
+
+           <section id="contentVendas" class="transition-opacity duration-300 opacity-0 hidden">
+             <div class="overflow-x-auto">
+               <table class="min-w-full bg-white rounded-lg shadow-md" id="tabela-vendas">
+                   <thead class="text-gray-700 rounded-lg">
+                       <tr>
+                         <th class="px-6 py-3 text-left">Data Venda</th>
+                         <th class="px-6 py-3 text-left">Nfe</th>
+                         <th class="px-6 py-3 text-left">Modelo</th>
+                         <th class="px-6 py-3 text-left">Cor</th>
+                         <th class="px-6 py-3 text-left">Chassi</th>
+                         <th class="px-6 py-3 text-left">Pedido</th>
+                         <th class="px-6 py-3 text-left">Valor</th>
+                         <th class="px-6 py-3 text-left">Pagamento</th>
+                         <th class="px-6 py-3 text-left">Cliente</th>
+                         <th class="px-6 py-3 text-left">Vendedor</th>
+                         <th class="px-6 py-3 items-between">
+                           <button id="btnPesquisarVenda" class="bg-white text-green-500 hover:text-green-600 px-3 py-1 text-xl"><img src="../imgs/lupa.png" alt="img" class="h-3 w-3"></button>
+                         </th>
+                       </tr>
+                   </thead>
+                   <tbody>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+            
+            <button id='btnShowAll' class="flex items-center rounded-full shadow-md bg-white px-3 py-2 hover:bg-indigo-500 hover:text-white transition-all">Mostrar Tudo</button>
+
+           <div id="formVendas" class="hidden fixed top-0 left-0 w-full h-full bg-black bg-opacity-10 flex items-center justify-center z-50 transition-all">
+             <div class="bg-white p-6 rounded-lg shadow-lg w-96">
+               <h2 class="text-lg font-bold mb-4" id="labelAddProduto">Adicionar Venda</h2>
+               <form id="formAdicionarVendas">
+                 <input type="date" placeholder="Data Venda" name="data_venda" class="w-full p-2 border rounded mb-4" autocomplete="off" required>
+                 <input type="text" placeholder="Nfe" name="nfe" class="w-full p-2 border rounded mb-2" autocomplete="off" required>
+                 <input type="text" placeholder="Modelo" name="modelo" class="w-full p-2 border rounded mb-2"  autocomplete="off" required>
+                 <input type="text" placeholder="Cor" name="cor" class="w-full p-2 border rounded mb-2" autocomplete="off" required>
+                 <input type="text" placeholder="Pedido" name="pedido" class="w-full p-2 border rounded mb-4" autocomplete="off" required>
+                 <input type="text" placeholder="Valor" name="valor" class="w-full p-2 border rounded mb-4" autocomplete="off" required>
+                 <input type="text" placeholder="Pagamento" name="pagamento" class="w-full p-2 border rounded mb-4" autocomplete="off" required>
+                 <input type="text" placeholder="Cliente" name="cliente" class="w-full p-2 border rounded mb-4" autocomplete="off" required>
+                 <input type="text" placeholder="Vendedor" name="vendedor" class="w-full p-2 border rounded mb-4" autocomplete="off" required>
+                 <div class="flex justify-end gap-2">
+                   <button type="button" id="btnCancelarVenda" class="bg-gray-400 text-white px-4 py-2 rounded hover:bg-gray-500">Cancelar</button>
+                   <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Salvar</button>
+                 </div>
+               </form>
+             </div>
+           </div>
+
+           <div id="divformPesquisarVenda" class="hidden fixed top-0 left-0 w-full h-full bg-black bg-opacity-10 flex items-center justify-center z-50 transition-all">
+             <div class="bg-white p-6 rounded-lg shadow-lg w-96">
+               <h2 class="text-lg font-bold mb-4" id="labelAddProduto">Pesquisar Venda</h2>
+               <form id="formPesquisarVenda">
+                 <input type="date" placeholder="Data Venda" name="data_venda" class="w-full p-2 border rounded mb-4" autocomplete="off" required>
+                 <input type="text" placeholder="Nfe" name="nfe" class="w-full p-2 border rounded mb-2" autocomplete="off" required>
+                 <input type="text" placeholder="Modelo" name="modelo" class="w-full p-2 border rounded mb-2"  autocomplete="off" required>
+                 <input type="text" placeholder="Cor" name="cor" class="w-full p-2 border rounded mb-2" autocomplete="off" required>
+                 <input type="text" placeholder="Pedido" name="pedido" class="w-full p-2 border rounded mb-4" autocomplete="off" required>
+                 <input type="text" placeholder="Valor" name="valor" class="w-full p-2 border rounded mb-4" autocomplete="off" required>
+                 <input type="text" placeholder="Pagamento" name="pagamento" class="w-full p-2 border rounded mb-4" autocomplete="off" required>
+                 <input type="text" placeholder="Cliente" name="cliente" class="w-full p-2 border rounded mb-4" autocomplete="off" required>
+                 <input type="text" placeholder="Vendedor" name="vendedor" class="w-full p-2 border rounded mb-4" autocomplete="off" required>
+                 <div class="flex justify-end gap-2">
+                   <button type="button" id="btnCancelarPesquisaVenda" class="bg-gray-400 text-white px-4 py-2 rounded hover:bg-gray-500">Cancelar</button>
+                   <button type="submit" id="btnEnviarPesquisaVenda" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Salvar</button>
+                 </div>
+               </form>
+             </div>
+           </div>
+
+           <div id="formVendasEditar" class="hidden fixed top-0 left-0 w-full h-full bg-black bg-opacity-10 flex items-center justify-center z-50 transition-all">
+             <div class="bg-white p-6 rounded-lg shadow-lg w-96">
+               <h2 class="text-lg font-bold mb-4" id="labelAddProduto">Editar Venda</h2>
+               <form id="formAdicionarVendas">
+                 <input type="text" placeholder="Quantidade" name="quantidade_venda" class="w-full p-2 border rounded mb-2" autocomplete="off" required>
+                 <input type="text" placeholder="Valor Unitario Venda" name="valor" class="w-full p-2 border rounded mb-2"  autocomplete="off" required>
+                 <input type="date" placeholder="Data Venda" name="data_venda" class="w-full p-2 border rounded mb-2" autocomplete="off" required>
+                 <div class="flex justify-end gap-2">
+                   <button type="button" id="btnCancelarVendaEditar" class="bg-gray-400 text-white px-4 py-2 rounded hover:bg-gray-500">Cancelar</button>
+                   <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Salvar</button>
+                 </div>
+               </form>
+             </div>
+           </div>
+       </main>
+   </div>
+
+</body>
+
+<script type="module" src="../js/script_principal.js"></script>
+
+</html>
